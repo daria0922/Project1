@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій акаунт - Étoile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <nav>
+        <div class="logo">
+            <h1>
+                <span class="molle">E</span>
+                <span class="montserrat">Étoile</span>
+            </h1>
+        </div>
+        <ul class="nav-links">
+            <li><a class="nav" href="{{ url_for('index') }}">Головна</a></li>
+            <li><a class="nav" href="{{ url_for('new') }}">Новинки</a></li>
+            <li><a class="nav" href="{{ url_for('view_cart') }}">Кошик</a></li>
+        </ul>
+        <div class="user-actions">
+            <a href="{{ url_for('logout') }}">
+                <img class="img" src="{{ url_for('static', filename='photos/logout.png') }}" alt="Вийти">
+            </a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="account-info">
+        <h2>Вітаємо, {{ username }}!</h2>
+        <h6>Ви увійшли у свій акаунт.</h6>
+    </section>
+
+    <section class="profile-section">
+        <div class="user-id">{{ user_id or '51114424' }}</div>
+
+        <div class="reward-section">
+            <h3>НАГОРОДА ЗА ПОКУПКИ</h3>
+            <div class="progress-bar">
+                <div class="progress" style="width: 74%;"></div>
+            </div>
+            <p class="progress-text">
+                <b>743 грн</b> із <b>1000 грн</b> — залишилось <b>257 грн</b> до промокоду
+            </p>
+            <button class="btn_acc">ОТРИМАТИ ПРОМОКОД</button>
+        </div>
+
+        <div class="bonuses">
+            <p class="bonus-title">ВАШІ БОНУСИ</p>
+            <p class="bonus-amount">95 грн.</p>
+
+            <button class="btn-secondary">ІСТОРІЯ БОНУСІВ</button>
+            <button class="btn-secondary">ІСТОРІЯ ПОКУПОК</button>
+            <button class="btn-secondary">МОЇ ПРОМОКОДИ</button>
+        </div>
+
+        <button class="btn_acc loyalty-btn">ПРО ПРОГРАМУ ЛОЯЛЬНОСТІ</button>
+
+        <div class="links">
+            <a href="#">Історія залишених відгуків</a>
+            <a href="#">Змінити пароль</a>
+            <a href="{{ url_for('logout') }}" class="logout">Вийти</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 Étoile. Усі права захищено.</p>
+</footer>
+</body>
+</html>
